@@ -1,0 +1,66 @@
+import mongoose from 'mongoose';
+
+const siteSettingsSchema = new mongoose.Schema(
+  {
+    agencyName: {
+      type: String,
+      default: "Patel's Media",
+    },
+    tagline: {
+      type: String,
+      default: 'We Make Brands & Local Stores Go Viral',
+    },
+    logoUrl: {
+      type: String,
+      default: '',
+    },
+    heroVideoUrl: {
+      type: String,
+      default: '',
+    },
+    aboutStory: {
+      type: String,
+      default:
+        "Patel's Media is a creative promotional video and social media agency helping local shops, stores, and growing brands capture attention on Instagram and beyond.",
+    },
+    email: {
+      type: String,
+      default: 'vajidvm1117@gmail.com',
+    },
+    phone: {
+      type: String,
+      default: '+91 98765 43210',
+    },
+    whatsapp: {
+      type: String,
+      default: '+919876543210',
+    },
+    address: {
+      type: String,
+      default: 'Ahmedabad, Gujarat, India',
+    },
+    workingHours: {
+      type: String,
+      default: 'Mon - Sat: 10:00 AM - 7:00 PM',
+    },
+    socialLinks: {
+      instagram: { type: String, default: 'https://instagram.com' },
+      youtube: { type: String, default: 'https://youtube.com' },
+      facebook: { type: String, default: '' },
+      linkedin: { type: String, default: '' },
+    },
+    stats: {
+      brandsPromoted: { type: Number, default: 120 },
+      videosCreated: { type: Number, default: 450 },
+      totalReach: { type: String, default: '5M+' },
+      happyClients: { type: Number, default: 110 },
+    },
+    bookingSlots: {
+      type: [String],
+      default: ['10:00 AM', '11:30 AM', '02:00 PM', '03:30 PM', '05:00 PM'],
+    },
+  },
+  { timestamps: true }
+);
+
+export default mongoose.model('SiteSettings', siteSettingsSchema);
