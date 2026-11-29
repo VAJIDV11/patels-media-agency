@@ -26,10 +26,12 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-brand-dark/85 backdrop-blur-lg border-b border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 font-heading font-bold text-lg text-white">
-          <span className="w-8 h-8 rounded-lg bg-brand-gold/20 text-brand-gold flex items-center justify-center">
-            <Sparkles className="w-4 h-4" />
-          </span>
+        <Link to="/" className="flex items-center gap-2.5 font-heading font-bold text-lg text-white">
+          <img
+            src={settings.logoUrl || '/assets/gst-badge.png'}
+            alt={settings.agencyName}
+            className="w-9 h-9 rounded-lg object-cover border border-brand-gold/40"
+          />
           <span>{settings.agencyName}</span>
         </Link>
 

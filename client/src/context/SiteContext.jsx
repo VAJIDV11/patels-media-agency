@@ -5,7 +5,9 @@ const SiteContext = createContext(null);
 
 const fallbackSettings = {
   agencyName: "Patel's Media",
-  tagline: 'We Make Brands & Local Stores Go Viral',
+  tagline: "India's Retail Reels Partner",
+  gstin: '27INLPP4626M1Z5',
+  logoUrl: '/assets/gst-badge.png',
   aboutStory:
     "Patel's Media is a creative promotional video and social media agency helping local shops, stores, and growing brands capture attention on Instagram and beyond.",
   email: 'vajidvm1117@gmail.com',
@@ -14,7 +16,7 @@ const fallbackSettings = {
   address: 'Ahmedabad, Gujarat, India',
   workingHours: 'Mon - Sat: 10:00 AM - 7:00 PM',
   socialLinks: {
-    instagram: 'https://instagram.com',
+    instagram: 'https://www.instagram.com/patels.media?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==',
     youtube: 'https://youtube.com',
     facebook: '',
     linkedin: '',

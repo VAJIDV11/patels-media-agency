@@ -633,6 +633,31 @@ export default function AdminDashboard() {
               />
             </div>
           </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs text-gray-400 mb-1">GSTIN</label>
+              <input
+                type="text"
+                value={siteForm.gstin || ''}
+                onChange={(e) => setSiteForm({ ...siteForm, gstin: e.target.value })}
+                className="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-sm text-white font-mono"
+              />
+            </div>
+            <div>
+              <label className="block text-xs text-gray-400 mb-1">Instagram URL</label>
+              <input
+                type="url"
+                value={siteForm.socialLinks?.instagram || ''}
+                onChange={(e) =>
+                  setSiteForm({
+                    ...siteForm,
+                    socialLinks: { ...(siteForm.socialLinks || {}), instagram: e.target.value },
+                  })
+                }
+                className="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-sm text-white"
+              />
+            </div>
+          </div>
           <button type="submit" className="px-6 py-2.5 rounded-xl bg-brand-gold text-brand-dark font-bold text-sm">
             Save Settings
           </button>

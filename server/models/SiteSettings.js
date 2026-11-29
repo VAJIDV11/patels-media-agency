@@ -8,11 +8,15 @@ const siteSettingsSchema = new mongoose.Schema(
     },
     tagline: {
       type: String,
-      default: 'We Make Brands & Local Stores Go Viral',
+      default: "India's Retail Reels Partner",
+    },
+    gstin: {
+      type: String,
+      default: '27INLPP4626M1Z5',
     },
     logoUrl: {
       type: String,
-      default: '',
+      default: '/assets/gst-badge.png',
     },
     heroVideoUrl: {
       type: String,
@@ -44,7 +48,10 @@ const siteSettingsSchema = new mongoose.Schema(
       default: 'Mon - Sat: 10:00 AM - 7:00 PM',
     },
     socialLinks: {
-      instagram: { type: String, default: 'https://instagram.com' },
+      instagram: {
+        type: String,
+        default: 'https://www.instagram.com/patels.media?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==',
+      },
       youtube: { type: String, default: 'https://youtube.com' },
       facebook: { type: String, default: '' },
       linkedin: { type: String, default: '' },

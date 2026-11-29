@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Clock, Instagram, Mail, MapPin, Phone, Send, ShieldCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
 import { useSite } from '../../context/SiteContext';
@@ -146,6 +146,31 @@ export default function Contact() {
                 <p className="text-gray-400">{settings.workingHours}</p>
               </div>
             </div>
+            {settings.gstin && (
+              <div className="flex items-start gap-3 text-sm text-gray-300">
+                <ShieldCheck className="w-5 h-5 text-brand-gold shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold text-white">GST Registered</p>
+                  <p className="text-brand-gold font-mono text-xs">{settings.gstin}</p>
+                </div>
+              </div>
+            )}
+            {settings.socialLinks?.instagram && (
+              <div className="flex items-start gap-3 text-sm text-gray-300">
+                <Instagram className="w-5 h-5 text-brand-gold shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold text-white">Instagram</p>
+                  <a
+                    href={settings.socialLinks.instagram}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-brand-gold hover:underline text-xs"
+                  >
+                    @patels.media
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

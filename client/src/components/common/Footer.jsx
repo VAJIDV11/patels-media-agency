@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUp, Instagram, Mail, MapPin, MessageCircle, Phone, Sparkles, Youtube } from 'lucide-react';
+import { ArrowUp, Instagram, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Youtube } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 
 export default function Footer() {
@@ -13,13 +13,23 @@ export default function Footer() {
       <footer className="bg-brand-card border-t border-brand-border mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
-            <Link to="/" className="inline-flex items-center gap-2 font-heading font-bold text-xl text-white mb-3">
-              <Sparkles className="w-5 h-5 text-brand-gold" />
-              {settings.agencyName}
+            <Link to="/" className="inline-flex items-center gap-2.5 font-heading font-bold text-xl text-white mb-3">
+              <img
+                src={settings.logoUrl || '/assets/gst-badge.png'}
+                alt={settings.agencyName}
+                className="w-10 h-10 rounded-lg object-cover border border-brand-gold/40"
+              />
+              <span>{settings.agencyName}</span>
             </Link>
-            <p className="text-gray-400 text-sm leading-relaxed mb-4">
+            <p className="text-gray-400 text-sm leading-relaxed mb-3">
               {settings.tagline}. Promotional reels, store sponsorships, and full social media production.
             </p>
+            {settings.gstin && (
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-dark border border-brand-gold/40 text-xs text-brand-gold font-semibold mb-4">
+                <ShieldCheck className="w-4 h-4 shrink-0" />
+                <span>GST Registered • {settings.gstin}</span>
+              </div>
+            )}
             <div className="flex items-center gap-3">
               {settings.socialLinks?.instagram && (
                 <a
