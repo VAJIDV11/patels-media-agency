@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Lock, Mail, Sparkles } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 
@@ -36,8 +36,12 @@ export default function Login() {
     <div className="min-h-screen bg-brand-dark flex items-center justify-center px-4 py-12">
       <div className="max-w-md w-full bg-brand-card border border-brand-border rounded-2xl p-8 shadow-2xl">
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2 text-brand-gold font-heading font-bold text-xl mb-2">
-            <Sparkles className="w-5 h-5" />
+          <Link to="/" className="inline-flex items-center gap-2.5 text-brand-gold font-heading font-bold text-xl mb-2">
+            <img
+              src="/logo.png"
+              alt="Patel's Media"
+              className="w-9 h-9 rounded-full object-cover border border-brand-gold/50"
+            />
             Patel&apos;s Media
           </Link>
           <h1 className="text-2xl font-bold text-white">Welcome Back</h1>

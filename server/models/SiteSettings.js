@@ -8,15 +8,11 @@ const siteSettingsSchema = new mongoose.Schema(
     },
     tagline: {
       type: String,
-      default: "India's Retail Reels Partner",
-    },
-    gstin: {
-      type: String,
-      default: '27INLPP4626M1Z5',
+      default: 'We Make Brands & Local Stores Go Viral',
     },
     logoUrl: {
       type: String,
-      default: '/assets/gst-badge.png',
+      default: '',
     },
     heroVideoUrl: {
       type: String,
@@ -46,6 +42,10 @@ const siteSettingsSchema = new mongoose.Schema(
     workingHours: {
       type: String,
       default: 'Mon - Sat: 10:00 AM - 7:00 PM',
+    },
+    gstNumber: {
+      type: String,
+      default: '27INLPP4626M1Z5',
     },
     socialLinks: {
       instagram: {

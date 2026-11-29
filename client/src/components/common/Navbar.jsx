@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Calendar, LayoutDashboard, Menu, Sparkles, X } from 'lucide-react';
+import { Calendar, LayoutDashboard, Menu, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useSite } from '../../context/SiteContext';
 
@@ -28,9 +28,9 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 font-heading font-bold text-lg text-white">
           <img
-            src={settings.logoUrl || '/assets/gst-badge.png'}
+            src="/logo.png"
             alt={settings.agencyName}
-            className="w-9 h-9 rounded-lg object-cover border border-brand-gold/40"
+            className="w-9 h-9 rounded-full object-cover border border-brand-gold/50 shadow-sm"
           />
           <span>{settings.agencyName}</span>
         </Link>

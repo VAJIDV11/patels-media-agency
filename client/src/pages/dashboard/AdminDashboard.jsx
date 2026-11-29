@@ -638,9 +638,9 @@ export default function AdminDashboard() {
               <label className="block text-xs text-gray-400 mb-1">GSTIN</label>
               <input
                 type="text"
-                value={siteForm.gstin || ''}
-                onChange={(e) => setSiteForm({ ...siteForm, gstin: e.target.value })}
-                className="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-sm text-white font-mono"
+                value={siteForm.gstNumber || ''}
+                onChange={(e) => setSiteForm({ ...siteForm, gstNumber: e.target.value })}
+                className="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-sm text-white"
               />
             </div>
             <div>
@@ -651,7 +651,7 @@ export default function AdminDashboard() {
                 onChange={(e) =>
                   setSiteForm({
                     ...siteForm,
-                    socialLinks: { ...(siteForm.socialLinks || {}), instagram: e.target.value },
+                    socialLinks: { ...siteForm.socialLinks, instagram: e.target.value },
                   })
                 }
                 className="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-sm text-white"

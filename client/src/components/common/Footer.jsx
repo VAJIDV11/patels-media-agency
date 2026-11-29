@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUp, Instagram, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Youtube } from 'lucide-react';
+import { ArrowUp, FileText, Instagram, Mail, MapPin, MessageCircle, Phone, Youtube } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 
 export default function Footer() {
@@ -15,21 +15,15 @@ export default function Footer() {
           <div>
             <Link to="/" className="inline-flex items-center gap-2.5 font-heading font-bold text-xl text-white mb-3">
               <img
-                src={settings.logoUrl || '/assets/gst-badge.png'}
+                src="/logo.png"
                 alt={settings.agencyName}
-                className="w-10 h-10 rounded-lg object-cover border border-brand-gold/40"
+                className="w-10 h-10 rounded-full object-cover border border-brand-gold/50"
               />
-              <span>{settings.agencyName}</span>
+              {settings.agencyName}
             </Link>
-            <p className="text-gray-400 text-sm leading-relaxed mb-3">
+            <p className="text-gray-400 text-sm leading-relaxed mb-4">
               {settings.tagline}. Promotional reels, store sponsorships, and full social media production.
             </p>
-            {settings.gstin && (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-dark border border-brand-gold/40 text-xs text-brand-gold font-semibold mb-4">
-                <ShieldCheck className="w-4 h-4 shrink-0" />
-                <span>GST Registered • {settings.gstin}</span>
-              </div>
-            )}
             <div className="flex items-center gap-3">
               {settings.socialLinks?.instagram && (
                 <a
@@ -91,12 +85,21 @@ export default function Footer() {
                 <Mail className="w-4 h-4 text-brand-gold shrink-0" />
                 <span>{settings.email}</span>
               </li>
+              {settings.gstNumber && (
+                <li className="flex items-center gap-2.5">
+                  <FileText className="w-4 h-4 text-brand-gold shrink-0" />
+                  <span>GSTIN: {settings.gstNumber}</span>
+                </li>
+              )}
             </ul>
           </div>
         </div>
 
         <div className="border-t border-brand-border py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-          <p>© {new Date().getFullYear()} {settings.agencyName}. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {settings.agencyName}. All rights reserved.
+            {settings.gstNumber ? ` • GSTIN: ${settings.gstNumber}` : ''}
+          </p>
           <button
             onClick={scrollToTop}
             className="inline-flex items-center gap-1.5 text-gray-400 hover:text-brand-gold transition"

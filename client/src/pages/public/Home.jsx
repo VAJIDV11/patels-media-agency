@@ -66,12 +66,14 @@ export default function Home() {
 
           <div className="relative">
             <div className="bg-brand-card border border-brand-border rounded-3xl p-6 shadow-2xl">
-              <div className="aspect-[4/3] rounded-2xl bg-black border border-brand-border flex flex-col items-center justify-center text-center overflow-hidden p-4">
-                <img
-                  src="/assets/gst-badge.png"
-                  alt="Patel's Media — GST Registered"
-                  className="max-h-full w-auto object-contain rounded-xl"
-                />
+              <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-brand-dark via-neutral-900 to-brand-gold/20 border border-brand-border flex flex-col items-center justify-center text-center p-8">
+                <div className="w-16 h-16 rounded-full bg-brand-gold text-brand-dark flex items-center justify-center mb-4 shadow-lg">
+                  <Film className="w-8 h-8" />
+                </div>
+                <h3 className="text-xl font-bold mb-2">Scroll-Stopping Content</h3>
+                <p className="text-gray-400 text-sm max-w-xs">
+                  From local shop spotlights to full brand sponsorship campaigns built for Instagram reach.
+                </p>
               </div>
               <div className="grid grid-cols-3 gap-3 mt-4">
                 <div className="bg-brand-dark rounded-xl p-3 text-center border border-brand-border">

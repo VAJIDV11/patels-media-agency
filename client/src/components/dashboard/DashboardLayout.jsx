@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, LogOut, Menu, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useSite } from '../../context/SiteContext';
 
@@ -12,8 +12,12 @@ export default function DashboardLayout({ title, navItems, activeTab, onTabChang
   const SidebarContent = () => (
     <div className="flex flex-col h-full">
       <div className="p-5 border-b border-brand-border flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 font-heading font-bold text-lg text-white">
-          <Sparkles className="w-5 h-5 text-brand-gold" />
+        <Link to="/" className="flex items-center gap-2.5 font-heading font-bold text-lg text-white">
+          <img
+            src="/logo.png"
+            alt={settings.agencyName}
+            className="w-8 h-8 rounded-full object-cover border border-brand-gold/50"
+          />
           <span>{settings.agencyName}</span>
         </Link>
         <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-gray-400 hover:text-white">
