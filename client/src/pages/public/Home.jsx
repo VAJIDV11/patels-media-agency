@@ -66,14 +66,20 @@ export default function Home() {
 
           <div className="relative">
             <div className="bg-brand-card border border-brand-border rounded-3xl p-6 shadow-2xl">
-              <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-brand-dark via-neutral-900 to-brand-gold/20 border border-brand-border flex flex-col items-center justify-center text-center p-8">
-                <div className="w-16 h-16 rounded-full bg-brand-gold text-brand-dark flex items-center justify-center mb-4 shadow-lg">
-                  <Film className="w-8 h-8" />
+              <div className="aspect-[4/3] rounded-2xl bg-brand-dark border border-brand-border relative overflow-hidden">
+                <img
+                  src="/hero-roadmap.jpg"
+                  alt="Shop to Viral Video Roadmap"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4">
+                  <p className="text-xs font-semibold text-brand-gold uppercase tracking-wider">
+                    Shop → Shoot → Edit → Video Viral
+                  </p>
+                  <p className="text-xs text-gray-300 mt-0.5">
+                    Scroll-stopping reels built for local stores &amp; growing brands.
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold mb-2">Scroll-Stopping Content</h3>
-                <p className="text-gray-400 text-sm max-w-xs">
-                  From local shop spotlights to full brand sponsorship campaigns built for Instagram reach.
-                </p>
               </div>
               <div className="grid grid-cols-3 gap-3 mt-4">
                 <div className="bg-brand-dark rounded-xl p-3 text-center border border-brand-border">
@@ -258,6 +264,46 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {/* Meet the Founder */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8">
+          <img
+            src="/founder.jpg"
+            alt="Mohammad Sami Patel"
+            className="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl object-cover border-2 border-brand-gold/60 shadow-xl shrink-0"
+          />
+          <div className="flex-1 text-center md:text-left">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 mb-2">
+              <span className="text-xs font-semibold uppercase tracking-widest text-brand-gold">
+                Founder &amp; Creative Director
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-gold/15 text-brand-gold border border-brand-gold/30">
+                6–7+ Years Experience
+              </span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">Mohammad Sami Patel</h2>
+            <p className="text-sm text-gray-400 max-w-2xl mb-4">
+              Creator, director, and lead video editor helping retail shops and brands turn everyday products into high-retention Instagram Reels.
+            </p>
+            <div className="flex flex-wrap justify-center md:justify-start gap-2">
+              {[
+                'High-Retention Reel Cuts',
+                'Cinematic Color Grading',
+                'Sound Design & Motion Captions',
+                '450+ Store Campaigns Directed',
+              ].map((highlight) => (
+                <span
+                  key={highlight}
+                  className="px-3 py-1 rounded-lg bg-brand-dark border border-brand-border text-xs text-gray-300"
+                >
+                  {highlight}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* CTA Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
