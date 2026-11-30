@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Award, Camera, CheckCircle2, Film, Lightbulb, Rocket, Users } from 'lucide-react';
+import { Users } from 'lucide-react';
 import api from '../../services/api';
 import { useSite } from '../../context/SiteContext';
 
 const processSteps = [
-  { icon: Lightbulb, title: '1. Consult', desc: 'Understand your store, offer, and target audience.' },
-  { icon: CheckCircle2, title: '2. Plan & Script', desc: 'Craft a hook-driven concept designed for Instagram.' },
-  { icon: Camera, title: '3. On-Site Shoot', desc: 'Professional filming at your shop or studio.' },
-  { icon: Film, title: '4. Edit & Grade', desc: 'Fast-paced cuts, captions, trending audio & color.' },
-  { icon: Rocket, title: '5. Publish', desc: 'Strategic posting with tags, collabs & stories.' },
-  { icon: Award, title: '6. Results', desc: 'Track views, shares, and store footfall growth.' },
+  { image: '/steps/step-1.jpg', title: '1. Consult', desc: 'Understand your store, offer, and target audience.' },
+  { image: '/steps/step-2.jpg', title: '2. Plan & Script', desc: 'Craft a hook-driven concept designed for Instagram.' },
+  { image: '/steps/step-3.jpg', title: '3. On-Site Shoot', desc: 'Professional filming at your shop or studio.' },
+  { image: '/steps/step-4.jpg', title: '4. Edit & Grade', desc: 'Fast-paced cuts, captions, trending audio & color.' },
+  { image: '/steps/step-5.jpg', title: '5. Publish', desc: 'Strategic posting with tags, collabs & stories.' },
+  { image: '/steps/step-6.jpg', title: '6. Results', desc: 'Track views, shares, and store footfall growth.' },
 ];
 
 export default function About() {
@@ -39,18 +39,25 @@ export default function About() {
           <h2 className="text-3xl font-bold mt-2">Our 6-Step Creative Process</h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {processSteps.map((step) => {
-            const Icon = step.icon;
-            return (
-              <div key={step.title} className="bg-brand-card border border-brand-border rounded-2xl p-6">
-                <div className="w-10 h-10 rounded-xl bg-brand-gold/15 text-brand-gold flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5" />
-                </div>
+          {processSteps.map((step) => (
+            <div
+              key={step.title}
+              className="group bg-brand-card border border-brand-border hover:border-brand-gold/60 rounded-2xl overflow-hidden transition"
+            >
+              <div className="aspect-[4/3] bg-brand-dark overflow-hidden">
+                <img
+                  src={step.image}
+                  alt={step.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                />
+              </div>
+              <div className="p-6">
                 <h3 className="text-lg font-bold mb-2">{step.title}</h3>
                 <p className="text-sm text-gray-400">{step.desc}</p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </section>
 
