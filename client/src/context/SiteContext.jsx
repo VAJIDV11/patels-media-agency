@@ -21,10 +21,10 @@ const fallbackSettings = {
     linkedin: '',
   },
   stats: {
-    brandsPromoted: 120,
-    videosCreated: 450,
+    brandsPromoted: 150,
+    videosCreated: 600,
     totalReach: '5M+',
-    happyClients: 110,
+    happyClients: 130,
   },
   bookingSlots: ['10:00 AM', '11:30 AM', '02:00 PM', '03:30 PM', '05:00 PM'],
 };

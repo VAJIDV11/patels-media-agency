@@ -57,10 +57,10 @@ const siteSettingsSchema = new mongoose.Schema(
       linkedin: { type: String, default: '' },
     },
     stats: {
-      brandsPromoted: { type: Number, default: 120 },
-      videosCreated: { type: Number, default: 450 },
+      brandsPromoted: { type: Number, default: 150 },
+      videosCreated: { type: Number, default: 600 },
       totalReach: { type: String, default: '5M+' },
-      happyClients: { type: Number, default: 110 },
+      happyClients: { type: Number, default: 130 },
     },
     bookingSlots: {
       type: [String],

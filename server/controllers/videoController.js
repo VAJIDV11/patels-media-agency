@@ -104,7 +104,7 @@ export const createVideo = async (req, res, next) => {
       embedUrl: embedUrl || '',
       thumbnailUrl: finalThumbUrl,
       cloudinaryPublicId: publicId,
-      isFeatured: req.user.role === 'admin' ? Boolean(isFeatured) : false,
+      isFeatured: req.user.role === 'admin' ? isFeatured === true || isFeatured === 'true' : false,
       isApproved: req.user.role === 'admin',
       uploadedBy: req.user._id,
     });

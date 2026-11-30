@@ -217,6 +217,7 @@ export default function VideoManagerPanel({ isAdmin }) {
                   <th className="py-2.5 pr-4">Category</th>
                   <th className="py-2.5 pr-4">Brand</th>
                   <th className="py-2.5 pr-4">Status</th>
+                  <th className="py-2.5 pr-4">Featured</th>
                   {isAdmin && <th className="py-2.5 text-right">Actions</th>}
                 </tr>
               </thead>
@@ -234,6 +235,23 @@ export default function VideoManagerPanel({ isAdmin }) {
                       >
                         {v.isApproved ? 'Approved' : 'Pending'}
                       </span>
+                    </td>
+                    <td className="py-3 pr-4">
+                      {isAdmin ? (
+                        <label className="inline-flex items-center gap-2 cursor-pointer text-xs text-gray-300">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(v.isFeatured)}
+                            onChange={() => toggleField(v, 'isFeatured')}
+                            className="accent-brand-gold w-4 h-4"
+                          />
+                          <span className={v.isFeatured ? 'text-brand-gold font-semibold' : 'text-gray-500'}>
+                            {v.isFeatured ? 'Featured' : 'No'}
+                          </span>
+                        </label>
+                      ) : (
+                        <span className="text-xs text-gray-400">{v.isFeatured ? 'Yes' : 'No'}</span>
+                      )}
                     </td>
                     {isAdmin && (
                       <td className="py-3 text-right space-x-2">

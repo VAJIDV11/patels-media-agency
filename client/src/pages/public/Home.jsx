@@ -25,7 +25,7 @@ export default function Home() {
 
   useEffect(() => {
     api.get('/services').then((r) => setServices(r.data.services || [])).catch(() => {});
-    api.get('/videos?limit=6').then((r) => setVideos(r.data.videos || [])).catch(() => {});
+    api.get('/videos?featured=true&limit=6').then((r) => setVideos(r.data.videos || [])).catch(() => {});
     api.get('/reviews').then((r) => setReviews((r.data.reviews || []).slice(0, 3))).catch(() => {});
   }, []);
 
@@ -104,11 +104,11 @@ export default function Home() {
       <section className="bg-brand-card border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           <div>
-            <p className="text-3xl sm:text-4xl font-extrabold text-brand-gold">{settings.stats?.brandsPromoted || 120}+</p>
+            <p className="text-3xl sm:text-4xl font-extrabold text-brand-gold">{settings.stats?.brandsPromoted || 150}+</p>
             <p className="text-sm text-gray-400 mt-1">Brands &amp; Shops Promoted</p>
           </div>
           <div>
-            <p className="text-3xl sm:text-4xl font-extrabold text-brand-gold">{settings.stats?.videosCreated || 450}+</p>
+            <p className="text-3xl sm:text-4xl font-extrabold text-brand-gold">{settings.stats?.videosCreated || 600}+</p>
             <p className="text-sm text-gray-400 mt-1">Videos &amp; Reels Created</p>
           </div>
           <div>
@@ -116,7 +116,7 @@ export default function Home() {
             <p className="text-sm text-gray-400 mt-1">Organic Social Reach</p>
           </div>
           <div>
-            <p className="text-3xl sm:text-4xl font-extrabold text-brand-gold">{settings.stats?.happyClients || 110}+</p>
+            <p className="text-3xl sm:text-4xl font-extrabold text-brand-gold">{settings.stats?.happyClients || 130}+</p>
             <p className="text-sm text-gray-400 mt-1">Happy Business Owners</p>
           </div>
         </div>
