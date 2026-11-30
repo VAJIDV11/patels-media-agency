@@ -9,6 +9,7 @@ import {
   Inbox,
   LayoutDashboard,
   Package,
+  Pencil,
   Settings,
   Star,
   Trash2,
@@ -56,7 +57,15 @@ export default function AdminDashboard() {
 
   const [teamForm, setTeamForm] = useState({ name: '', email: '', password: '', teamTitle: 'Video Editor' });
   const [taskForm, setTaskForm] = useState({ title: '', assignedTo: '', priority: 'Medium', deadline: '', description: '' });
-  const [svcForm, setSvcForm] = useState({ title: '', price: '', duration: '2-3 Days', tier: 'Standard', description: '' });
+  const [svcForm, setSvcForm] = useState({
+    title: '',
+    price: '',
+    duration: '2-3 Days',
+    tier: 'Standard',
+    description: '',
+    featuresText: '',
+  });
+  const [editingSvcId, setEditingSvcId] = useState(null);
   const [siteForm, setSiteForm] = useState(settings);
   const [replyMap, setReplyMap] = useState({});
 
@@ -138,16 +147,48 @@ export default function AdminDashboard() {
     }
   };
 
+  const resetSvcForm = () => {
+    setEditingSvcId(null);
+    setSvcForm({ title: '', price: '', duration: '2-3 Days', tier: 'Standard', description: '', featuresText: '' });
+  };
+
   const handleCreateService = async (e) => {
     e.preventDefault();
+    const payload = {
+      title: svcForm.title,
+      price: Number(svcForm.price),
+      duration: svcForm.duration,
+      tier: svcForm.tier,
+      description: svcForm.description,
+      features: svcForm.featuresText
+        ? svcForm.featuresText.split(',').map((f) => f.trim()).filter(Boolean)
+        : [],
+    };
     try {
-      await api.post('/services', { ...svcForm, price: Number(svcForm.price) });
-      toast.success('Service added');
-      setSvcForm({ title: '', price: '', duration: '2-3 Days', tier: 'Standard', description: '' });
+      if (editingSvcId) {
+        await api.put(`/services/${editingSvcId}`, payload);
+        toast.success('Service updated');
+      } else {
+        await api.post('/services', payload);
+        toast.success('Service added');
+      }
+      resetSvcForm();
       loadAll();
     } catch {
-      toast.error('Failed to add service');
+      toast.error(editingSvcId ? 'Failed to update service' : 'Failed to add service');
     }
+  };
+
+  const startEditService = (svc) => {
+    setEditingSvcId(svc._id);
+    setSvcForm({
+      title: svc.title || '',
+      price: svc.price ?? '',
+      duration: svc.duration || '2-3 Days',
+      tier: svc.tier || 'Standard',
+      description: svc.description || '',
+      featuresText: (svc.features || []).join(', '),
+    });
   };
 
   const handleDeleteService = async (id) => {
@@ -444,7 +485,7 @@ export default function AdminDashboard() {
       {tab === 'services' && (
         <div className="space-y-6">
           <form onSubmit={handleCreateService} className="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-4">
-            <h2 className="text-lg font-bold">Add Service Package</h2>
+            <h2 className="text-lg font-bold">{editingSvcId ? 'Edit Service Package' : 'Add Service Package'}</h2>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               <input
                 type="text"
@@ -480,6 +521,13 @@ export default function AdminDashboard() {
                 <option value="Custom">Custom</option>
               </select>
             </div>
+            <input
+              type="text"
+              placeholder="Features (comma separated, e.g. 2h shoot, 1 Reel, Story mention)"
+              value={svcForm.featuresText}
+              onChange={(e) => setSvcForm({ ...svcForm, featuresText: e.target.value })}
+              className="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-sm text-white"
+            />
             <textarea
               rows={2}
               required
@@ -488,21 +536,47 @@ export default function AdminDashboard() {
               onChange={(e) => setSvcForm({ ...svcForm, description: e.target.value })}
               className="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-sm text-white"
             />
-            <button type="submit" className="px-5 py-2 rounded-xl bg-brand-gold text-brand-dark font-bold text-sm">
-              Add Service
-            </button>
+            <div className="flex items-center gap-3">
+              <button type="submit" className="px-5 py-2 rounded-xl bg-brand-gold text-brand-dark font-bold text-sm">
+                {editingSvcId ? 'Update Service' : 'Add Service'}
+              </button>
+              {editingSvcId && (
+                <button
+                  type="button"
+                  onClick={resetSvcForm}
+                  className="px-4 py-2 rounded-xl border border-brand-border text-sm text-gray-300 hover:text-white"
+                >
+                  Cancel
+                </button>
+              )}
+            </div>
           </form>
 
           <div className="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3">
             {services.map((s) => (
-              <div key={s._id} className="p-4 rounded-xl bg-brand-dark border border-brand-border flex items-center justify-between">
+              <div key={s._id} className="p-4 rounded-xl bg-brand-dark border border-brand-border flex items-center justify-between gap-4">
                 <div>
-                  <p className="font-semibold text-white">{s.title} — ₹{s.price}</p>
+                  <p className="font-semibold text-white">
+                    {s.title} — ₹{s.price?.toLocaleString('en-IN')}
+                  </p>
                   <p className="text-xs text-gray-400">{s.tier} • {s.duration}</p>
                 </div>
-                <button onClick={() => handleDeleteService(s._id)} className="text-gray-400 hover:text-red-400">
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => startEditService(s)}
+                    title="Edit Service"
+                    className="p-1.5 rounded-lg border border-brand-border text-gray-300 hover:text-brand-gold"
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => handleDeleteService(s._id)}
+                    title="Delete Service"
+                    className="p-1.5 rounded-lg border border-brand-border text-gray-400 hover:text-red-400"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             ))}
           </div>
