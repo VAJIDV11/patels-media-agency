@@ -69,7 +69,7 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-brand-dark flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-transparent flex items-center justify-center px-4 py-12">
       <div className="max-w-md w-full bg-brand-card border border-brand-border rounded-2xl p-8 shadow-2xl">
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-2.5 text-brand-gold font-heading font-bold text-xl mb-2">

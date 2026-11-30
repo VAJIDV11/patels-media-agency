@@ -106,7 +106,7 @@ export default function DashboardLayout({ title, navItems, activeTab, onTabChang
   );
 
   return (
-    <div className="min-h-screen bg-brand-dark text-white flex">
+    <div className="min-h-screen bg-transparent text-white flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 bg-brand-card border-r border-brand-border shrink-0 sticky top-0 h-screen">
         <SidebarContent />

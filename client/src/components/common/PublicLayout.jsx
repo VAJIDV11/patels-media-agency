@@ -11,7 +11,7 @@ export default function PublicLayout() {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen bg-brand-dark text-white flex flex-col">
+    <div className="min-h-screen bg-transparent text-white flex flex-col">
       <Navbar />
       <main className="flex-1">
         <Outlet />

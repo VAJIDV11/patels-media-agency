@@ -31,7 +31,7 @@ export default function ResetPassword() {
   };
 
   return (
-    <div className="min-h-screen bg-brand-dark flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-transparent flex items-center justify-center px-4 py-12">
       <div className="max-w-md w-full bg-brand-card border border-brand-border rounded-2xl p-8 shadow-2xl">
         <div className="text-center mb-6">
           <h1 className="text-2xl font-bold text-white">Set New Password</h1>
