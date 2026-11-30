@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Users } from 'lucide-react';
 import api from '../../services/api';
 import { useSite } from '../../context/SiteContext';
+import Reveal from '../../components/common/Reveal';
 
 const processSteps = [
   { image: '/steps/step-1.jpg', title: '1. Consult', desc: 'Understand your store, offer, and target audience.' },
@@ -39,24 +40,23 @@ export default function About() {
           <h2 className="text-3xl font-bold mt-2">Our 6-Step Creative Process</h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {processSteps.map((step) => (
-            <div
-              key={step.title}
-              className="group bg-brand-card border border-brand-border hover:border-brand-gold/60 rounded-2xl overflow-hidden transition"
-            >
-              <div className="aspect-[4/3] bg-brand-dark overflow-hidden">
-                <img
-                  src={step.image}
-                  alt={step.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                />
+          {processSteps.map((step, idx) => (
+            <Reveal key={step.title} delay={idx * 80}>
+              <div className="group bg-brand-card border border-brand-border rounded-2xl overflow-hidden h-full card-float">
+                <div className="aspect-[4/3] bg-brand-dark overflow-hidden">
+                  <img
+                    src={step.image}
+                    alt={step.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-lg font-bold mb-2">{step.title}</h3>
+                  <p className="text-sm text-gray-400">{step.desc}</p>
+                </div>
               </div>
-              <div className="p-6">
-                <h3 className="text-lg font-bold mb-2">{step.title}</h3>
-                <p className="text-sm text-gray-400">{step.desc}</p>
-              </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>

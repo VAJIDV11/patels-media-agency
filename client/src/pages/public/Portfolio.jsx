@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Film, Play } from 'lucide-react';
 import api from '../../services/api';
 import VideoModal from '../../components/portfolio/VideoModal';
+import Reveal from '../../components/common/Reveal';
 
 const categories = [
   'All',
@@ -70,12 +71,12 @@ export default function Portfolio() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {videos.map((video) => (
-            <button
-              key={video._id}
-              onClick={() => setActiveVideo(video)}
-              className="text-left group bg-brand-card border border-brand-border hover:border-brand-gold rounded-2xl overflow-hidden transition"
-            >
+          {videos.map((video, idx) => (
+            <Reveal key={video._id} delay={(idx % 6) * 70}>
+              <button
+                onClick={() => setActiveVideo(video)}
+                className="w-full text-left group bg-brand-card border border-brand-border rounded-2xl overflow-hidden card-float"
+              >
               <div className="aspect-video bg-brand-dark relative overflow-hidden">
                 {video.thumbnailUrl ? (
                   <img
@@ -105,7 +106,8 @@ export default function Portfolio() {
                   {video.views || 0} views
                 </p>
               </div>
-            </button>
+              </button>
+            </Reveal>
           ))}
         </div>
       )}

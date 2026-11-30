@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Calendar } from 'lucide-react';
 import api from '../../services/api';
+import Reveal from '../../components/common/Reveal';
 
 const blogCategories = ['All', 'Industry Tips', 'Behind the Scenes', 'Social Media Trends', 'Client Spotlights'];
 
@@ -60,12 +61,12 @@ export default function Blog() {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {blogs.map((post) => (
-            <Link
-              key={post._id}
-              to={`/blog/${post.slug}`}
-              className="group bg-brand-card border border-brand-border hover:border-brand-gold rounded-2xl overflow-hidden flex flex-col transition"
-            >
+          {blogs.map((post, idx) => (
+            <Reveal key={post._id} delay={(idx % 6) * 80}>
+              <Link
+                to={`/blog/${post.slug}`}
+                className="group bg-brand-card border border-brand-border rounded-2xl overflow-hidden flex flex-col h-full card-float"
+              >
               <div className="aspect-video bg-brand-dark overflow-hidden">
                 {post.coverImage ? (
                   <img
@@ -88,7 +89,8 @@ export default function Blog() {
                   <span>{new Date(post.createdAt).toLocaleDateString()}</span>
                 </div>
               </div>
-            </Link>
+              </Link>
+            </Reveal>
           ))}
         </div>
       )}

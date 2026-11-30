@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, Film, Megaphone, Play, Sparkles, Star, Store,
 import api from '../../services/api';
 import { useSite } from '../../context/SiteContext';
 import VideoModal from '../../components/portfolio/VideoModal';
+import Reveal from '../../components/common/Reveal';
 
 const partnerBrands = [
   'Urban Threads',
@@ -64,8 +65,8 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative">
-            <div className="bg-brand-card border border-brand-border rounded-3xl p-6 shadow-2xl">
+          <div className="relative animate-float-slow">
+            <div className="bg-brand-card border border-brand-border rounded-3xl p-6 shadow-2xl card-float">
               <div className="aspect-[4/3] rounded-2xl bg-brand-dark border border-brand-border relative overflow-hidden">
                 <img
                   src="/hero-roadmap.jpg"
@@ -135,11 +136,9 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {services.map((svc) => (
-            <div
-              key={svc._id}
-              className="bg-brand-card border border-brand-border hover:border-brand-gold/60 rounded-2xl p-6 flex flex-col transition"
-            >
+          {services.map((svc, idx) => (
+            <Reveal key={svc._id} delay={idx * 90}>
+              <div className="bg-brand-card border border-brand-border rounded-2xl p-6 flex flex-col h-full card-float">
               <span className="inline-block self-start px-3 py-1 rounded-full text-xs font-semibold bg-brand-gold/15 text-brand-gold mb-4">
                 {svc.tier}
               </span>
@@ -164,7 +163,8 @@ export default function Home() {
               >
                 Book This Package
               </Link>
-            </div>
+              </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -190,12 +190,12 @@ export default function Home() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {videos.map((video) => (
-                <button
-                  key={video._id}
-                  onClick={() => setActiveVideo(video)}
-                  className="text-left group bg-brand-card border border-brand-border hover:border-brand-gold rounded-2xl overflow-hidden transition"
-                >
+              {videos.map((video, idx) => (
+                <Reveal key={video._id} delay={idx * 80}>
+                  <button
+                    onClick={() => setActiveVideo(video)}
+                    className="w-full text-left group bg-brand-card border border-brand-border rounded-2xl overflow-hidden card-float"
+                  >
                   <div className="aspect-video bg-brand-dark relative overflow-hidden">
                     {video.thumbnailUrl ? (
                       <img src={video.thumbnailUrl} alt={video.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
@@ -217,7 +217,8 @@ export default function Home() {
                       {video.brandName ? `${video.brandName} • ` : ''}{video.views || 0} views
                     </p>
                   </div>
-                </button>
+                  </button>
+                </Reveal>
               ))}
             </div>
           )}
@@ -267,7 +268,8 @@ export default function Home() {
 
       {/* Meet the Founder */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8">
+        <Reveal>
+          <div className="bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8 card-float">
           <img
             src="/founder.jpg"
             alt="Mohammad Sami Patel"
@@ -302,7 +304,8 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* CTA Banner */}

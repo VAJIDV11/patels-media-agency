@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, ChevronDown } from 'lucide-react';
 import api from '../../services/api';
+import Reveal from '../../components/common/Reveal';
 
 const faqs = [
   {
@@ -36,11 +37,9 @@ export default function Services() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {services.map((svc) => (
-            <div
-              key={svc._id}
-              className="bg-brand-card border border-brand-border hover:border-brand-gold rounded-2xl p-7 flex flex-col transition"
-            >
+          {services.map((svc, idx) => (
+            <Reveal key={svc._id} delay={idx * 90}>
+              <div className="bg-brand-card border border-brand-border rounded-2xl p-7 flex flex-col h-full card-float">
               <span className="inline-block self-start px-3 py-1 rounded-full text-xs font-semibold bg-brand-gold/15 text-brand-gold mb-4">
                 {svc.tier}
               </span>
@@ -65,7 +64,8 @@ export default function Services() {
               >
                 Book Now
               </Link>
-            </div>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
