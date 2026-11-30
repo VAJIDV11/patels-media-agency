@@ -6,7 +6,7 @@ import nodemailer from 'nodemailer';
  */
 export const sendEmail = async ({ to, subject, html }) => {
   const agency = process.env.AGENCY_NAME || "Patel's Media";
-  const senderEmail = process.env.EMAIL_USER || 'vajidvm1117@gmail.com';
+  const senderEmail = process.env.EMAIL_USER || 'patelsmediaho@gmail.com';
 
   if (process.env.BREVO_API_KEY) {
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {

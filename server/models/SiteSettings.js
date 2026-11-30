@@ -25,15 +25,15 @@ const siteSettingsSchema = new mongoose.Schema(
     },
     email: {
       type: String,
-      default: 'vajidvm1117@gmail.com',
+      default: 'patelsmediaho@gmail.com',
     },
     phone: {
       type: String,
-      default: '+91 98765 43210',
+      default: '+91 91581 41282',
     },
     whatsapp: {
       type: String,
-      default: '+919876543210',
+      default: '+919158141282',
     },
     address: {
       type: String,

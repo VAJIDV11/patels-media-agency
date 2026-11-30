@@ -8,9 +8,9 @@ const fallbackSettings = {
   tagline: 'We Make Brands & Local Stores Go Viral',
   aboutStory:
     "Patel's Media is a creative promotional video and social media agency helping local shops, stores, and growing brands capture attention on Instagram and beyond.",
-  email: 'vajidvm1117@gmail.com',
-  phone: '+91 98765 43210',
-  whatsapp: '+919876543210',
+  email: 'patelsmediaho@gmail.com',
+  phone: '+91 91581 41282',
+  whatsapp: '+919158141282',
   address: 'Pune, Maharashtra, India',
   workingHours: 'Mon - Sat: 10:00 AM - 7:00 PM',
   gstNumber: '27INLPP4626M1Z5',
