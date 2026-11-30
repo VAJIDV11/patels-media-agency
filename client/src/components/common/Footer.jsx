@@ -100,6 +100,9 @@ export default function Footer() {
             © {new Date().getFullYear()} {settings.agencyName}. All rights reserved.
             {settings.gstNumber ? ` • GSTIN: ${settings.gstNumber}` : ''}
           </p>
+          <p className="text-gray-400">
+            Developed by <span className="text-brand-gold font-semibold">RealTechs.</span>
+          </p>
           <button
             onClick={scrollToTop}
             className="inline-flex items-center gap-1.5 text-gray-400 hover:text-brand-gold transition"

@@ -1,5 +1,6 @@
 import Task from '../models/Task.js';
 import User from '../models/User.js';
+import { createNotification } from '../utils/notify.js';
 import { buildEmailTemplate, sendEmail } from '../utils/sendEmail.js';
 
 // GET /api/tasks (Admin sees all; Team sees assigned)
@@ -28,6 +29,11 @@ export const createTask = async (req, res, next) => {
 
     const assignee = await User.findById(req.body.assignedTo);
     if (assignee) {
+      await createNotification(assignee._id, {
+        title: 'New Task Assigned',
+        message: `You have been assigned "${task.title}" (Priority: ${task.priority}).`,
+        type: 'task',
+      });
       const html = buildEmailTemplate({
         title: 'New Task Assigned',
         bodyHtml: `

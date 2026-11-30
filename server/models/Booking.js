@@ -55,6 +55,10 @@ const bookingSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+    reminder24hSent: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );

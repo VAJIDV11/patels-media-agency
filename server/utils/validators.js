@@ -16,7 +16,13 @@ export const validate = (req, res, next) => {
 };
 
 export const registerRules = [
-  body('name').trim().notEmpty().withMessage('Name is required').isLength({ max: 60 }),
+  body('name')
+    .trim()
+    .notEmpty()
+    .withMessage('Name is required')
+    .isLength({ max: 60 })
+    .matches(/^[A-Za-z\s.'-]+$/)
+    .withMessage('Name must contain only letters and spaces (no numbers)'),
   body('email').trim().isEmail().withMessage('Valid email is required').normalizeEmail(),
   body('password')
     .isLength({ min: 8 })

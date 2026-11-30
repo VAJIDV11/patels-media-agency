@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Building2, Eye, EyeOff, Lock, Mail, Phone, User } from 'lucide-react';
+import { Building2, Check, Eye, EyeOff, Lock, Mail, Phone, User } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 
@@ -16,19 +16,44 @@ export default function Register() {
     password: '',
     confirmPassword: '',
   });
+  const [nameError, setNameError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
+  const pwChecks = {
+    length: form.password.length >= 8,
+    upper: /[A-Z]/.test(form.password),
+    lower: /[a-z]/.test(form.password),
+    number: /\d/.test(form.password),
+  };
+  const allPwValid = pwChecks.length && pwChecks.upper && pwChecks.lower && pwChecks.number;
+  const passwordsMismatch = form.confirmPassword.length > 0 && form.password !== form.confirmPassword;
+
+  const handleNameChange = (value) => {
+    if (/\d/.test(value)) {
+      setNameError('Name cannot contain numbers');
+      return;
+    }
+    setNameError('');
+    setForm({ ...form, name: value });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!/^[A-Za-z\s.'-]+$/.test(form.name.trim())) {
+      return setNameError('Please enter a valid name using letters only');
+    }
+    if (!allPwValid) {
+      return toast.error('Please meet all password criteria');
+    }
     if (form.password !== form.confirmPassword) {
-      return toast.error('Passwords do not match');
+      return toast.error('Password did not match');
     }
 
     setSubmitting(true);
     try {
       const data = await register({
-        name: form.name,
+        name: form.name.trim(),
         email: form.email,
         phone: form.phone,
         businessName: form.businessName,
@@ -68,11 +93,14 @@ export default function Register() {
                 type="text"
                 required
                 value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                onChange={(e) => handleNameChange(e.target.value)}
                 placeholder="John Doe"
-                className="w-full bg-brand-dark border border-brand-border rounded-lg pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold"
+                className={`w-full bg-brand-dark border rounded-lg pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none ${
+                  nameError ? 'border-red-500' : 'border-brand-border focus:border-brand-gold'
+                }`}
               />
             </div>
+            {nameError && <p className="text-xs text-red-400 mt-1">{nameError}</p>}
           </div>
 
           <div>
@@ -128,7 +156,7 @@ export default function Register() {
                 required
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
-                placeholder="Min 8 chars, upper, lower & number"
+                placeholder="Create a strong password"
                 className="w-full bg-brand-dark border border-brand-border rounded-lg pl-10 pr-10 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold"
               />
               <button
@@ -138,6 +166,19 @@ export default function Register() {
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 mt-2 text-[11px]">
+              {[
+                { ok: pwChecks.length, label: 'Min 8 characters' },
+                { ok: pwChecks.upper, label: '1 Uppercase (A-Z)' },
+                { ok: pwChecks.lower, label: '1 Lowercase (a-z)' },
+                { ok: pwChecks.number, label: '1 Number (0-9)' },
+              ].map((c) => (
+                <span key={c.label} className={`inline-flex items-center gap-1 ${c.ok ? 'text-emerald-400' : 'text-gray-500'}`}>
+                  <Check className="w-3 h-3" />
+                  {c.label}
+                </span>
+              ))}
             </div>
           </div>
 
@@ -151,14 +192,17 @@ export default function Register() {
                 value={form.confirmPassword}
                 onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
                 placeholder="Repeat password"
-                className="w-full bg-brand-dark border border-brand-border rounded-lg pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold"
+                className={`w-full bg-brand-dark border rounded-lg pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none ${
+                  passwordsMismatch ? 'border-red-500' : 'border-brand-border focus:border-brand-gold'
+                }`}
               />
             </div>
+            {passwordsMismatch && <p className="text-xs text-red-400 mt-1">Password did not match</p>}
           </div>
 
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || passwordsMismatch || !allPwValid}
             className="w-full bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-semibold py-2.5 rounded-lg transition disabled:opacity-50"
           >
             {submitting ? 'Creating Account...' : 'Create Account'}

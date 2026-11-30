@@ -37,7 +37,7 @@ const siteSettingsSchema = new mongoose.Schema(
     },
     address: {
       type: String,
-      default: 'Ahmedabad, Gujarat, India',
+      default: 'Pune, Maharashtra, India',
     },
     workingHours: {
       type: String,

@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, LogOut, Menu, X } from 'lucide-react';
+import { ArrowLeft, Bell, CheckCheck, LogOut, Menu, X } from 'lucide-react';
+import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { useSite } from '../../context/SiteContext';
 
@@ -8,6 +9,35 @@ export default function DashboardLayout({ title, navItems, activeTab, onTabChang
   const { user, logout } = useAuth();
   const { settings } = useSite();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [notifications, setNotifications] = useState([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  const loadNotifications = async () => {
+    try {
+      const { data } = await api.get('/notifications');
+      setNotifications(data.notifications || []);
+      setUnreadCount(data.unreadCount || 0);
+    } catch {
+      // ignore
+    }
+  };
+
+  useEffect(() => {
+    loadNotifications();
+    const timer = setInterval(loadNotifications, 60000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const markRead = async (id) => {
+    await api.put(`/notifications/${id}/read`).catch(() => {});
+    loadNotifications();
+  };
+
+  const markAllRead = async () => {
+    await api.put('/notifications/read-all').catch(() => {});
+    loadNotifications();
+  };
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full">
@@ -104,12 +134,65 @@ export default function DashboardLayout({ title, navItems, activeTab, onTabChang
             </button>
             <h1 className="text-lg font-bold">{title}</h1>
           </div>
-          <Link
-            to="/book"
-            className="hidden sm:inline-block px-3.5 py-1.5 rounded-lg bg-brand-gold/15 text-brand-gold text-xs font-semibold hover:bg-brand-gold hover:text-brand-dark transition"
-          >
-            + New Booking
-          </Link>
+
+          <div className="flex items-center gap-3 relative">
+            <button
+              onClick={() => setNotifOpen(!notifOpen)}
+              aria-label="Notifications"
+              className="relative p-2 rounded-lg border border-brand-border text-gray-300 hover:text-brand-gold transition"
+            >
+              <Bell className="w-4 h-4" />
+              {unreadCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-gold text-brand-dark text-[10px] font-bold flex items-center justify-center">
+                  {unreadCount}
+                </span>
+              )}
+            </button>
+
+            {notifOpen && (
+              <div className="absolute right-0 top-12 w-80 max-h-96 bg-brand-card border border-brand-border rounded-2xl shadow-2xl overflow-hidden z-50 flex flex-col">
+                <div className="px-4 py-3 border-b border-brand-border flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-white">Notifications</span>
+                  {unreadCount > 0 && (
+                    <button
+                      onClick={markAllRead}
+                      className="inline-flex items-center gap-1 text-[11px] text-brand-gold hover:underline"
+                    >
+                      <CheckCheck className="w-3.5 h-3.5" /> Mark all read
+                    </button>
+                  )}
+                </div>
+                <div className="overflow-y-auto divide-y divide-brand-border">
+                  {notifications.length === 0 ? (
+                    <p className="p-4 text-xs text-gray-400 text-center">No notifications yet.</p>
+                  ) : (
+                    notifications.map((n) => (
+                      <button
+                        key={n._id}
+                        onClick={() => markRead(n._id)}
+                        className={`w-full text-left p-3.5 hover:bg-brand-dark/60 transition ${
+                          !n.isRead ? 'bg-brand-gold/5' : ''
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-semibold text-white">{n.title}</span>
+                          {!n.isRead && <span className="w-2 h-2 rounded-full bg-brand-gold shrink-0" />}
+                        </div>
+                        <p className="text-xs text-gray-400 mt-1">{n.message}</p>
+                      </button>
+                    ))
+                  )}
+                </div>
+              </div>
+            )}
+
+            <Link
+              to="/book"
+              className="hidden sm:inline-block px-3.5 py-1.5 rounded-lg bg-brand-gold/15 text-brand-gold text-xs font-semibold hover:bg-brand-gold hover:text-brand-dark transition"
+            >
+              + New Booking
+            </Link>
+          </div>
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">{children}</main>

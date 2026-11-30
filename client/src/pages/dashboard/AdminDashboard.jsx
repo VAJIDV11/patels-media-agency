@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   BookOpen,
   Calendar,
+  CalendarClock,
   Check,
   CheckSquare,
   Film,
@@ -24,10 +25,12 @@ import StatsCard from '../../components/dashboard/StatsCard';
 import VideoManagerPanel from '../../components/dashboard/VideoManagerPanel';
 import BlogManagerPanel from '../../components/dashboard/BlogManagerPanel';
 import ProfilePanel from '../../components/dashboard/ProfilePanel';
+import ScheduleManagerPanel from '../../components/dashboard/ScheduleManagerPanel';
 
 const navItems = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'bookings', label: 'Bookings', icon: Calendar },
+  { id: 'schedules', label: 'Shoot Schedule', icon: CalendarClock },
   { id: 'portfolio', label: 'Portfolio', icon: Film },
   { id: 'team', label: 'Team', icon: UserCheck },
   { id: 'users', label: 'Clients / Users', icon: Users },
@@ -271,6 +274,8 @@ export default function AdminDashboard() {
           )}
         </div>
       )}
+
+      {tab === 'schedules' && <ScheduleManagerPanel teamMembers={teamMembers} />}
 
       {tab === 'portfolio' && <VideoManagerPanel isAdmin />}
 

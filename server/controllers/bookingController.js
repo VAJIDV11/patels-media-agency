@@ -1,6 +1,7 @@
 import Booking from '../models/Booking.js';
 import Service from '../models/Service.js';
 import SiteSettings from '../models/SiteSettings.js';
+import { createNotification, notifyAdmins } from '../utils/notify.js';
 import { buildEmailTemplate, sendEmail } from '../utils/sendEmail.js';
 
 // GET /api/bookings/available-slots?date=YYYY-MM-DD
@@ -76,6 +77,12 @@ export const createBooking = async (req, res, next) => {
     });
 
     const populated = await booking.populate('serviceId', 'title price');
+
+    await notifyAdmins({
+      title: 'New Booking Appointment',
+      message: `${req.user.name} booked ${service.title} on ${bookingDate.toDateString()} (${timeSlot}).`,
+      type: 'booking',
+    });
 
     // Notify user & admin asynchronously
     const userHtml = buildEmailTemplate({
@@ -176,6 +183,14 @@ export const updateBookingStatus = async (req, res, next) => {
     }
 
     await booking.save();
+
+    if (assignedTeamMember && req.user.role === 'admin') {
+      await createNotification(assignedTeamMember, {
+        title: 'Booking Assigned to You',
+        message: `You were assigned to ${booking.serviceId?.title || 'Appointment'} for ${booking.userId?.name} on ${new Date(booking.appointmentDate).toDateString()} (${booking.timeSlot}).`,
+        type: 'booking',
+      });
+    }
 
     if (status && ['Approved', 'Rejected'].includes(status)) {
       const html = buildEmailTemplate({

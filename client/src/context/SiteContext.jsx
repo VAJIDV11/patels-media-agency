@@ -11,7 +11,7 @@ const fallbackSettings = {
   email: 'vajidvm1117@gmail.com',
   phone: '+91 98765 43210',
   whatsapp: '+919876543210',
-  address: 'Ahmedabad, Gujarat, India',
+  address: 'Pune, Maharashtra, India',
   workingHours: 'Mon - Sat: 10:00 AM - 7:00 PM',
   gstNumber: '27INLPP4626M1Z5',
   socialLinks: {

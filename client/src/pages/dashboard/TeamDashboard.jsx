@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, Calendar, CheckSquare, Film, LayoutDashboard, UserCog, Users } from 'lucide-react';
+import { BookOpen, Calendar, CalendarClock, CheckSquare, Film, LayoutDashboard, MapPin, UserCog, Users } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
 import DashboardLayout from '../../components/dashboard/DashboardLayout';
@@ -10,6 +10,7 @@ import ProfilePanel from '../../components/dashboard/ProfilePanel';
 
 const navItems = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'schedules', label: 'My Schedules', icon: CalendarClock },
   { id: 'tasks', label: 'My Tasks', icon: CheckSquare },
   { id: 'bookings', label: 'Assigned Bookings', icon: Calendar },
   { id: 'clients', label: 'Clients', icon: Users },
@@ -21,19 +22,22 @@ const navItems = [
 export default function TeamDashboard() {
   const [tab, setTab] = useState('overview');
   const [stats, setStats] = useState({});
+  const [schedules, setSchedules] = useState([]);
   const [tasks, setTasks] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [clients, setClients] = useState([]);
 
   const loadData = async () => {
     try {
-      const [sRes, tRes, bRes, cRes] = await Promise.all([
+      const [sRes, scRes, tRes, bRes, cRes] = await Promise.all([
         api.get('/admin/stats'),
+        api.get('/schedules'),
         api.get('/tasks'),
         api.get('/bookings'),
         api.get('/admin/users?role=user'),
       ]);
       setStats(sRes.data.stats || {});
+      setSchedules(scRes.data.schedules || []);
       setTasks(tRes.data.tasks || []);
       setBookings(bRes.data.bookings || []);
       setClients(cRes.data.users || []);
@@ -56,14 +60,56 @@ export default function TeamDashboard() {
     }
   };
 
+  const updateScheduleStatus = async (id, status) => {
+    try {
+      await api.put(`/schedules/${id}`, { status });
+      toast.success(`Shoot marked ${status}`);
+      loadData();
+    } catch {
+      toast.error('Failed to update schedule');
+    }
+  };
+
   return (
     <DashboardLayout title="Team Workspace" navItems={navItems} activeTab={tab} onTabChange={setTab}>
       {tab === 'overview' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <StatsCard label="My Tasks" value={stats.myTasks} icon={CheckSquare} />
-          <StatsCard label="Pending Tasks" value={stats.pendingTasks} icon={CheckSquare} />
+          <StatsCard label="Assigned Shoots" value={schedules.length} icon={CalendarClock} />
+          <StatsCard label="My Tasks" value={stats.myTasks} icon={CheckSquare} hint={`${stats.pendingTasks || 0} pending`} />
           <StatsCard label="Assigned Bookings" value={stats.assignedBookings} icon={Calendar} />
           <StatsCard label="My Uploaded Videos" value={stats.myVideos} icon={Film} />
+        </div>
+      )}
+
+      {tab === 'schedules' && (
+        <div className="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-3">
+          <h2 className="text-lg font-bold">My Shoot Schedules ({schedules.length})</h2>
+          {schedules.length === 0 ? (
+            <p className="text-sm text-gray-400">No shoots scheduled for you yet.</p>
+          ) : (
+            schedules.map((s) => (
+              <div key={s._id} className="p-4 rounded-xl bg-brand-dark border border-brand-border flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p className="font-semibold text-white">
+                    {s.title} {s.clientName ? `• ${s.clientName}` : ''}
+                  </p>
+                  <p className="text-xs text-brand-gold mt-1 inline-flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5" /> {s.location} • {new Date(s.shootDate).toDateString()} at {s.shootTime}
+                  </p>
+                  {s.description && <p className="text-xs text-gray-400 mt-1">{s.description}</p>}
+                </div>
+                <select
+                  value={s.status}
+                  onChange={(e) => updateScheduleStatus(s._id, e.target.value)}
+                  className="bg-brand-card border border-brand-border rounded-lg px-3 py-1.5 text-xs text-brand-gold font-semibold"
+                >
+                  <option value="Scheduled">Scheduled</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+            ))
+          )}
         </div>
       )}
 
@@ -80,6 +126,7 @@ export default function TeamDashboard() {
                   <p className="text-xs text-gray-400">
                     Priority: {t.priority} {t.deadline ? `• Due ${new Date(t.deadline).toDateString()}` : ''}
                   </p>
+                  {t.description && <p className="text-xs text-gray-300 mt-1">{t.description}</p>}
                 </div>
                 <select
                   value={t.status}
