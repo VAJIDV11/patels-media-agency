@@ -8,7 +8,16 @@ const router = express.Router();
 
 router.get('/', optionalProtect, getVideos);
 router.get('/:id', getVideoById);
-router.post('/', protect, authorize('admin', 'team'), upload.single('video'), createVideo);
+router.post(
+  '/',
+  protect,
+  authorize('admin', 'team'),
+  upload.fields([
+    { name: 'video', maxCount: 1 },
+    { name: 'thumbnail', maxCount: 1 },
+  ]),
+  createVideo
+);
 router.put('/:id', protect, authorize('admin', 'team'), updateVideo);
 router.delete('/:id', protect, authorize('admin'), deleteVideo);
 

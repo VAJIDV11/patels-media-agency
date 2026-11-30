@@ -18,6 +18,7 @@ export default function VideoManagerPanel({ isAdmin }) {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [file, setFile] = useState(null);
+  const [thumbFile, setThumbFile] = useState(null);
   const [form, setForm] = useState({
     title: '',
     category: 'Store Promotion',
@@ -52,6 +53,7 @@ export default function VideoManagerPanel({ isAdmin }) {
       const fd = new FormData();
       Object.entries(form).forEach(([k, v]) => fd.append(k, v));
       if (file) fd.append('video', file);
+      if (thumbFile) fd.append('thumbnail', thumbFile);
 
       const { data } = await api.post('/videos', fd, {
         headers: { 'Content-Type': 'multipart/form-data' },
@@ -68,6 +70,7 @@ export default function VideoManagerPanel({ isAdmin }) {
         isFeatured: false,
       });
       setFile(null);
+      setThumbFile(null);
       loadVideos();
     } catch (err) {
       toast.error(err.response?.data?.message || 'Upload failed');
@@ -148,24 +151,37 @@ export default function VideoManagerPanel({ isAdmin }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-          <input
-            type="file"
-            accept="video/*"
-            onChange={(e) => setFile(e.target.files?.[0] || null)}
-            className="text-xs text-gray-400 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-brand-dark file:text-brand-gold file:font-semibold"
-          />
-          {isAdmin && (
-            <label className="inline-flex items-center gap-2 text-sm text-gray-300">
-              <input
-                type="checkbox"
-                checked={form.isFeatured}
-                onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })}
-                className="accent-brand-gold"
-              />
-              Feature on Home Page
-            </label>
-          )}
+          <div>
+            <label className="block text-xs text-gray-400 mb-1">Upload Video File (optional if URL provided)</label>
+            <input
+              type="file"
+              accept="video/*"
+              onChange={(e) => setFile(e.target.files?.[0] || null)}
+              className="text-xs text-gray-400 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-brand-dark file:text-brand-gold file:font-semibold"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-gray-400 mb-1">Upload Thumbnail Image (optional if URL provided)</label>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => setThumbFile(e.target.files?.[0] || null)}
+              className="text-xs text-gray-400 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-brand-dark file:text-brand-gold file:font-semibold"
+            />
+          </div>
         </div>
+
+        {isAdmin && (
+          <label className="inline-flex items-center gap-2 text-sm text-gray-300">
+            <input
+              type="checkbox"
+              checked={form.isFeatured}
+              onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })}
+              className="accent-brand-gold"
+            />
+            Feature on Home Page
+          </label>
+        )}
 
         <textarea
           rows={2}

@@ -64,16 +64,27 @@ export const createVideo = async (req, res, next) => {
     let finalThumbUrl = thumbnailUrl || '';
     let publicId = '';
 
-    if (req.file) {
-      const result = await uploadBufferToCloudinary(req.file.buffer, {
+    const videoFile = req.files?.video?.[0] || req.file;
+    const thumbFile = req.files?.thumbnail?.[0];
+
+    if (videoFile) {
+      const result = await uploadBufferToCloudinary(videoFile.buffer, {
         folder: 'patels-media/videos',
         resourceType: 'video',
       });
       finalVideoUrl = result.secure_url;
       publicId = result.public_id;
-      if (!finalThumbUrl) {
+      if (!finalThumbUrl && !thumbFile) {
         finalThumbUrl = result.secure_url.replace(/\.[^/.]+$/, '.jpg');
       }
+    }
+
+    if (thumbFile) {
+      const thumbResult = await uploadBufferToCloudinary(thumbFile.buffer, {
+        folder: 'patels-media/thumbnails',
+        resourceType: 'image',
+      });
+      finalThumbUrl = thumbResult.secure_url;
     }
 
     if (!finalVideoUrl && !embedUrl) {
