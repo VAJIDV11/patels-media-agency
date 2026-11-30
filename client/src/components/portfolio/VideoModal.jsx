@@ -1,26 +1,43 @@
-import { X } from 'lucide-react';
+import { ExternalLink, X } from 'lucide-react';
 
 export default function VideoModal({ video, onClose }) {
   if (!video) return null;
 
+  const rawUrl = video.embedUrl || video.videoUrl || '';
   const isEmbed =
-    video.embedUrl ||
-    video.videoUrl?.includes('instagram.com') ||
-    video.videoUrl?.includes('youtube.com') ||
-    video.videoUrl?.includes('youtu.be');
+    Boolean(video.embedUrl) ||
+    rawUrl.includes('instagram.com') ||
+    rawUrl.includes('youtube.com') ||
+    rawUrl.includes('youtu.be');
 
   const getEmbedSrc = (url) => {
     if (!url) return '';
-    if (url.includes('youtube.com/watch?v=')) {
-      const id = url.split('v=')[1]?.split('&')[0];
-      return `https://www.youtube.com/embed/${id}`;
-    }
-    if (url.includes('youtu.be/')) {
-      const id = url.split('youtu.be/')[1]?.split('?')[0];
-      return `https://www.youtube.com/embed/${id}`;
-    }
-    if (url.includes('instagram.com/') && !url.includes('/embed')) {
-      return `${url.replace(/\/$/, '')}/embed`;
+    try {
+      const parsed = new URL(url);
+
+      if (parsed.hostname.includes('youtube.com')) {
+        if (parsed.pathname.startsWith('/shorts/')) {
+          const id = parsed.pathname.split('/shorts/')[1]?.split('/')[0];
+          return `https://www.youtube.com/embed/${id}`;
+        }
+        const v = parsed.searchParams.get('v');
+        if (v) return `https://www.youtube.com/embed/${v}`;
+      }
+
+      if (parsed.hostname.includes('youtu.be')) {
+        const id = parsed.pathname.replace('/', '').split('/')[0];
+        return `https://www.youtube.com/embed/${id}`;
+      }
+
+      if (parsed.hostname.includes('instagram.com')) {
+        const cleanPath = parsed.pathname.replace(/\/$/, '');
+        if (cleanPath.endsWith('/embed')) {
+          return `https://www.instagram.com${cleanPath}`;
+        }
+        return `https://www.instagram.com${cleanPath}/embed`;
+      }
+    } catch {
+      // Fallback to raw URL
     }
     return url;
   };
@@ -50,9 +67,10 @@ export default function VideoModal({ video, onClose }) {
         <div className="bg-black aspect-video w-full">
           {isEmbed ? (
             <iframe
-              src={getEmbedSrc(video.embedUrl || video.videoUrl)}
+              src={getEmbedSrc(rawUrl)}
               title={video.title}
               className="w-full h-full border-0"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
               allowFullScreen
             />
           ) : (
@@ -61,12 +79,24 @@ export default function VideoModal({ video, onClose }) {
         </div>
 
         <div className="p-5 flex flex-wrap items-center justify-between gap-4 text-sm text-gray-400">
-          <p>{video.description || 'Promotional video campaign'}</p>
-          {video.brandName && (
-            <span className="px-3 py-1 rounded-full bg-brand-dark border border-brand-border text-white text-xs">
-              Brand: {video.brandName}
-            </span>
-          )}
+          <p className="flex-1 min-w-[200px]">{video.description || 'Promotional video campaign'}</p>
+          <div className="flex items-center gap-3">
+            {video.brandName && (
+              <span className="px-3 py-1 rounded-full bg-brand-dark border border-brand-border text-white text-xs">
+                Brand: {video.brandName}
+              </span>
+            )}
+            {rawUrl && (
+              <a
+                href={rawUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-gold text-brand-dark font-semibold text-xs hover:bg-brand-goldHover transition"
+              >
+                Watch Original <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </div>
