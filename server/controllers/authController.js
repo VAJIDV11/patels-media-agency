@@ -44,10 +44,12 @@ export const register = async (req, res, next) => {
         existing.phone = phone || existing.phone;
         existing.businessName = businessName || existing.businessName;
         await existing.save();
-        await dispatchVerifyEmail(existing, otp);
+        dispatchVerifyEmail(existing, otp).catch((err) =>
+          console.error('Verify email error:', err.message)
+        );
         return res.status(200).json({
           success: true,
-          message: 'Verification OTP resent! Please check your inbox (and Spam folder).',
+          message: 'Verification OTP sent! Please check your inbox (and Spam folder).',
           email: existing.email,
         });
       }
@@ -69,7 +71,9 @@ export const register = async (req, res, next) => {
     const otp = user.createEmailVerifyOTP();
     await user.save();
 
-    await dispatchVerifyEmail(user, otp);
+    dispatchVerifyEmail(user, otp).catch((err) =>
+      console.error('Verify email error:', err.message)
+    );
 
     res.status(201).json({
       success: true,
