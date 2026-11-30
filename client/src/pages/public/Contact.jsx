@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Clock, FileText, Instagram, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Clock, FileText, Instagram, Mail, MapPin, Phone, Send, Youtube } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
 import { useSite } from '../../context/SiteContext';
@@ -167,6 +167,22 @@ export default function Contact() {
                     className="text-brand-gold hover:underline"
                   >
                     @patels.media
+                  </a>
+                </div>
+              </div>
+            )}
+            {settings.socialLinks?.youtube && (
+              <div className="flex items-start gap-3 text-sm text-gray-300">
+                <Youtube className="w-5 h-5 text-brand-gold shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold text-white">YouTube</p>
+                  <a
+                    href={settings.socialLinks.youtube}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-brand-gold hover:underline"
+                  >
+                    @Techykatta
                   </a>
                 </div>
               </div>

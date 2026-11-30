@@ -16,7 +16,7 @@ const fallbackSettings = {
   gstNumber: '27INLPP4626M1Z5',
   socialLinks: {
     instagram: 'https://www.instagram.com/patels.media?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==',
-    youtube: 'https://youtube.com',
+    youtube: 'https://www.youtube.com/@Techykatta',
     facebook: '',
     linkedin: '',
   },

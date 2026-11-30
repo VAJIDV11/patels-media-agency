@@ -52,7 +52,7 @@ const siteSettingsSchema = new mongoose.Schema(
         type: String,
         default: 'https://www.instagram.com/patels.media?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==',
       },
-      youtube: { type: String, default: 'https://youtube.com' },
+      youtube: { type: String, default: 'https://www.youtube.com/@Techykatta' },
       facebook: { type: String, default: '' },
       linkedin: { type: String, default: '' },
     },
