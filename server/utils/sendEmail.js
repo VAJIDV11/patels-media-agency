@@ -1,9 +1,36 @@
 import nodemailer from 'nodemailer';
 
 /**
- * Send an email using configured SMTP credentials.
+ * Send an email via Brevo HTTPS API (works on Render free tier where SMTP ports are blocked)
+ * or fallback to Nodemailer SMTP.
  */
 export const sendEmail = async ({ to, subject, html }) => {
+  const agency = process.env.AGENCY_NAME || "Patel's Media";
+  const senderEmail = process.env.EMAIL_USER || 'vajidvm1117@gmail.com';
+
+  if (process.env.BREVO_API_KEY) {
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        accept: 'application/json',
+        'api-key': process.env.BREVO_API_KEY,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        sender: { name: agency, email: senderEmail },
+        to: [{ email: to }],
+        subject,
+        htmlContent: html,
+      }),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`Brevo API error (${res.status}): ${errText}`);
+    }
+    return;
+  }
+
   const transporter = nodemailer.createTransport({
     host: process.env.EMAIL_HOST || 'smtp.gmail.com',
     port: Number(process.env.EMAIL_PORT) || 587,
@@ -18,7 +45,7 @@ export const sendEmail = async ({ to, subject, html }) => {
   });
 
   await transporter.sendMail({
-    from: process.env.EMAIL_FROM || process.env.EMAIL_USER,
+    from: process.env.EMAIL_FROM || senderEmail,
     to,
     subject,
     html,
