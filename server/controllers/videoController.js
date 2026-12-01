@@ -39,11 +39,7 @@ export const getVideos = async (req, res, next) => {
 // GET /api/videos/:id
 export const getVideoById = async (req, res, next) => {
   try {
-    const video = await Video.findByIdAndUpdate(
-      req.params.id,
-      { $inc: { views: 1 } },
-      { new: true }
-    ).populate('uploadedBy', 'name role');
+    const video = await Video.findById(req.params.id).populate('uploadedBy', 'name role');
 
     if (!video) {
       return res.status(404).json({ success: false, message: 'Video not found' });

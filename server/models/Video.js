@@ -45,10 +45,6 @@ const videoSchema = new mongoose.Schema(
       enum: ['Instagram', 'YouTube', 'Both', 'Other'],
       default: 'Instagram',
     },
-    views: {
-      type: Number,
-      default: 0,
-    },
     likes: {
       type: Number,
       default: 0,

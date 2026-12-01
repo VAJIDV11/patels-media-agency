@@ -101,10 +101,9 @@ export default function Portfolio() {
                   <span className="text-gray-500">{video.platform}</span>
                 </div>
                 <h3 className="text-lg font-bold text-white mt-1 line-clamp-1">{video.title}</h3>
-                <p className="text-xs text-gray-400 mt-1">
-                  {video.brandName ? `${video.brandName} • ` : ''}
-                  {video.views || 0} views
-                </p>
+                {video.brandName && (
+                  <p className="text-xs text-gray-400 mt-1">{video.brandName}</p>
+                )}
               </div>
               </button>
             </Reveal>
